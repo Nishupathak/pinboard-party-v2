@@ -1,0 +1,15 @@
+<main><div id="stage">
+<canvas id="c" width="1240" height="1754"></canvas>
+<p>Tap an item, then drag it.</p>
+<label>Size <input id="size" type="range" min="60" max="1200"></label>
+<label>Tilt <input id="rot" type="range" min="-45" max="45"></label><br>
+<button id="front">Bring to front</button><button id="del">Delete</button><button id="surprise">Shuffle layout</button><br>
+<button id="save">Download PNG</button><button id="print" class="go">Print for free</button>
+</div><nav class="tabs"><button data-tab="0">Vibe</button><button data-tab="1">Pictures</button><button data-tab="2">Stickers</button></nav><section data-panel="0"><h2>Pick your vibe</h2>
+<select id="theme"><option value="#f6d7b0">Corkboard</option><option value="#ffd6e7">Bubblegum</option><option value="#d9f2ff">Cloud sky</option><option value="#e3f6d5">Matcha</option><option value="#1f1b3a">Midnight</option></select>
+<input id="title" value="My 2027" maxlength="30" aria-label="Board title"></section><section data-panel="1" hidden><h2>Find pictures</h2>
+<form id="search"><input id="q" placeholder="travel, gym, dream car"><button class="go">Search</button></form>
+<div class="grid" id="results"></div>
+<p id="msg">Saved something on Pinterest? Download it and add it here.</p>
+<label class="file">Add my pictures<input id="up" type="file" accept="image/*" multiple hidden></label></section><section data-panel="2" hidden><h2>Stickers and words</h2><div id="stickers"></div>
+<input id="word" placeholder="dream job" maxlength="40"><button id="addword">Add words</button></section></main><img id="printimg" alt="Your vision board">

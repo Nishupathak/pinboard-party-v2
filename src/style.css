@@ -1,0 +1,64 @@
+:root{--bg:#e9e6ff;--card:#fff;--ink:#2a1a4a;--hot:#ff4f8b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px Nunito,system-ui,sans-serif}
+h2{font:26px 'Caveat Brush',cursive;margin:0 0 8px}
+button,select,input,.file{font:800 14px Nunito,sans-serif;padding:9px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;margin:2px;box-shadow:0 4px 0 var(--ink);text-decoration:none}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(4px);box-shadow:none}
+.go{background:var(--hot);color:#fff}
+section{background:var(--card);border-radius:16px;padding:12px;min-height:0;overflow:auto}
+canvas{box-shadow:0 10px 30px #2a1a4a44;touch-action:none;border-radius:8px}
+#printimg,video{display:none}
+
+/* opening page */
+.hero{position:relative;height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 30%,#6b3fd4,#1f1145)}
+.hero canvas{box-shadow:none;border-radius:0}
+.copy{position:absolute;inset:auto 0 8vh;text-align:center;color:#fff;pointer-events:none}
+.copy h1{font:clamp(56px,11vw,128px) 'Caveat Brush';margin:0;text-shadow:0 6px 0 var(--hot)}
+.cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+.cards button{font-size:18px;padding:18px 24px}
+
+#root>nav{display:flex;gap:6px;justify-content:center;align-items:center;height:60px}
+.bar{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.tabs{display:none}
+
+/* vision board: tools | board | pictures */
+main{height:calc(100dvh - 60px);padding:0 12px 12px;display:grid;gap:12px;
+ grid-template-columns:minmax(0,1fr) calc((100dvh - 250px)*.707 + 40px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+main section[data-panel]{display:block}
+[data-panel="0"]{grid-area:1/1}[data-panel="2"]{grid-area:2/1}[data-panel="1"]{grid-area:1/3/3/4}
+#stage{grid-area:1/2/3/3;text-align:center;overflow:auto}
+#stage canvas{width:min(100%,calc((100dvh - 250px)*.707));height:auto}
+#stage p{margin:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.grid img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer}
+.st{font-size:34px;border:0;padding:4px;box-shadow:none;background:none}
+.st:hover{transform:scale(1.35) rotate(12deg)}
+[data-panel="0"] select,[data-panel="0"] input{width:100%}
+
+/* photobooth: places | camera | wear and stickers */
+.booth{height:calc(100dvh - 60px);padding:0 12px 12px;display:grid;gap:8px 12px;text-align:center;
+ grid-template-columns:minmax(0,1fr) calc((100dvh - 190px)*.75) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.live{grid-area:1/2;width:100%;height:auto}
+.count{grid-area:1/2;align-self:center;margin:0;font:120px 'Caveat Brush';color:#fff;text-shadow:0 4px 0 var(--hot);pointer-events:none;z-index:2}
+.booth>.bar{grid-area:2/2}.booth>p:not(.count){grid-area:3/2;margin:0}
+.booth>section:nth-of-type(1){grid-area:1/1/4/2}
+.booth>section:nth-of-type(2){grid-area:1/3}
+.booth>section:nth-of-type(3){grid-area:2/3/4/4}
+.booth .bar button{flex:1 1 110px;padding:14px 8px}
+.booth>section.result{position:fixed;inset:0;z-index:20;border-radius:0;background:#1f1145ee;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.result .bar{margin-top:12px}.result .bar>*{flex:0 0 auto}
+.strip{max-height:75dvh;max-width:100%;animation:out 1.2s ease-out}
+@keyframes out{from{clip-path:inset(0 0 100% 0);transform:translateY(-60px)}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:30;animation:fl .5s forwards}
+@keyframes fl{to{opacity:0}}
+
+/* phones: stacked, board and camera first */
+@media (max-width:900px){
+ main,.booth{display:flex;flex-direction:column;align-items:stretch;height:auto}
+ .tabs{display:flex;justify-content:center;gap:6px}
+ main section[data-panel][hidden]{display:none}
+ #stage canvas{width:min(100%,38dvh)}
+ .live{width:min(100%,40dvh);align-self:center}
+ .count{position:fixed;top:30%;left:0;right:0}
+}
+@media print{body>*{display:none}#printimg{display:block;width:100%;max-height:100vh;object-fit:contain}@page{margin:8mm}}
