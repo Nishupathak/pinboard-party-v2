@@ -35,15 +35,14 @@ main section[data-panel]{display:block}
 .st:hover{transform:scale(1.35) rotate(12deg)}
 [data-panel="0"] select,[data-panel="0"] input{width:100%}
 
-/* photobooth: places | camera | wear and stickers */
-.booth{height:calc(100dvh - 60px);padding:0 12px 12px;display:grid;gap:8px 12px;text-align:center;
- grid-template-columns:minmax(0,1fr) calc((100dvh - 190px)*.75) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
-.live{grid-area:1/2;width:100%;height:auto}
+/* photobooth: backgrounds | camera and stickers | wear and filters */
+.booth{height:calc(100dvh - 60px);padding:0 12px 12px;display:grid;gap:6px 12px;text-align:center;
+ grid-template-columns:minmax(0,1fr) max(320px,calc((100dvh - 280px)*.75)) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr)}
+.live{grid-area:1/2;justify-self:center;width:min(100%,calc((100dvh - 280px)*.75));height:auto}
 .count{grid-area:1/2;align-self:center;margin:0;font:120px 'Caveat Brush';color:#fff;text-shadow:0 4px 0 var(--hot);pointer-events:none;z-index:2}
-.booth>.bar{grid-area:2/2}.booth>p:not(.count){grid-area:3/2;margin:0}
-.booth>section:nth-of-type(1){grid-area:1/1/4/2}
-.booth>section:nth-of-type(2){grid-area:1/3}
-.booth>section:nth-of-type(3){grid-area:2/3/4/4}
+.booth>.bar{grid-area:2/2}.tray{grid-area:3/2;display:flex;flex-wrap:wrap;justify-content:center;background:var(--card);border-radius:14px}
+.tray .st{font-size:28px}.booth>p:not(.count){grid-area:4/2;margin:0}
+.booth>.left{grid-area:1/1/-1/2}.booth>.right{grid-area:1/3/-1/4}
 .booth .bar button{flex:1 1 110px;padding:14px 8px}
 .booth>section.result{position:fixed;inset:0;z-index:20;border-radius:0;background:#1f1145ee;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .result .bar{margin-top:12px}.result .bar>*{flex:0 0 auto}
@@ -59,6 +58,7 @@ main section[data-panel]{display:block}
  main section[data-panel][hidden]{display:none}
  #stage canvas{width:min(100%,38dvh)}
  .live{width:min(100%,40dvh);align-self:center}
+ .booth>section:not(.result){overflow:visible}
  .count{position:fixed;top:30%;left:0;right:0}
 }
 @media print{body>*{display:none}#printimg{display:block;width:100%;max-height:100vh;object-fit:contain}@page{margin:8mm}}

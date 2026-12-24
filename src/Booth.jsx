@@ -3,7 +3,6 @@ import {useEffect,useRef,useState} from 'react'
 const W=480,H=640
 const places={Studio:null,Paris:'Eiffel Tower Paris',Tokyo:'Tokyo street night',Agra:'Taj Mahal',Santorini:'Santorini Greece',
   'New York':'New York skyline',Alps:'Swiss Alps landscape',Dubai:'Dubai skyline',Bali:'Bali beach'}
-// emoji, position from eyes (in eye-distance units), size
 const wear={None:null,Shades:['🕶️',0,2.1],Crown:['👑',-1.6,2],'Top hat':['🎩',-1.9,2.4],Cap:['🧢',-1.4,2.3],Bow:['🎀',-1.5,1.4],Flower:['🌸',-1.3,1.1]}
 const stickers=['✨','💖','🦋','🌈','⭐','🔥','🎉','🐶','🍕','✌️']
 
@@ -69,8 +68,13 @@ export default function Booth({onPin}){
   const load=url=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>st.current.bg=i;i.onerror=()=>setMsg('That view would not load. Try another.');i.src=url}
   async function go(q){
     setChoices([]);st.current.bg=null;if(!q)return
-    try{const d=await (await fetch('https://api.openverse.org/v1/images/?page_size=6&mature=false&q='+encodeURIComponent(q))).json()
-      setChoices(d.results);load(d.results[0].thumbnail)
+    try{const r=await fetch('https://api.openverse.org/v1/images/?page_size=6&mature=false&q='+encodeURIComponent(q))
+      if(!r.ok)throw new Error('Image search failed')
+      const d=await r.json()
+      const results=Array.isArray(d.results)?d.results:[]
+      setChoices(results)
+      if(results[0])load(results[0].thumbnail)
+      else setMsg('No matching views found. Try another place.')
     }catch{setMsg('Could not fetch that place. Wait a minute and try again.')}
   }
   const at=e=>{const r=view.current.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
@@ -98,7 +102,7 @@ export default function Booth({onPin}){
       :<button className="go" onClick={()=>setOn(true)}>Open camera</button>}</div>
     <p>{msg}</p>
     <section><h2>Travel to</h2><div className="bar">{Object.entries(places).map(([n,q])=><button key={n} onClick={()=>go(q)}>{n}</button>)}</div>
-      <div className="grid">{choices.map(c=><img key={c.id} src={c.thumbnail} alt={c.title} title={'By '+c.creator} onClick={()=>load(c.thumbnail)}/>)}</div></section>
+      <div className="grid">{(choices||[]).map(c=><img key={c.id} src={c.thumbnail} alt={c.title} title={'By '+c.creator} onClick={()=>load(c.thumbnail)}/>)}</div></section>
     <section><h2>Wear</h2><div className="bar">{Object.entries(wear).map(([n,a])=><button key={n} onClick={()=>st.current.acc=a}>{a?.[0]} {n}</button>)}</div></section>
     <section><h2>Stickers</h2>{stickers.map(t=><button className="st" key={t} onClick={()=>st.current.stk.push({t,x:80+Math.random()*320,y:80+Math.random()*200})}>{t}</button>)}
       <button onClick={()=>st.current.stk=[]}>Clear</button></section>
